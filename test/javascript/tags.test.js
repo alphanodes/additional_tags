@@ -53,10 +53,22 @@ describe('select fields of tags', () => {
     const scoped = renderer().selection({ text: 'Prio::High' });
     const expected = (name) => table.find((example) => example.name === name && example.theme === '1');
 
-    expect([plain.className, plain.textContent, plain.style.backgroundColor, plain.style.color,
-      scoped.firstChild.textContent, scoped.querySelector('.tag-group-value').textContent])
-      .toEqual(['additional-tag-label-color additionals-select-pill', 'Bug', hexToRgb(expected('Bug').bg),
-        expected('Bug').fg, 'Prio', 'High']);
+    expect([
+      plain.className,
+      plain.textContent,
+      plain.style.backgroundColor,
+      plain.style.color,
+      scoped.firstChild.textContent,
+      scoped.querySelector('.tag-group-value').textContent,
+    ])
+      .toEqual([
+        'additional-tag-label-color additionals-select-pill',
+        'Bug',
+        hexToRgb(expected('Bug').bg),
+        expected('Bug').fg,
+        'Prio',
+        'High',
+      ]);
   });
 
   it('title scoped and grouped tags with their group, other tags not', () => {
@@ -64,8 +76,13 @@ describe('select fields of tags', () => {
     window.ADDITIONAL_TAGS_TITLES = { scoped: 'Scoped tag, only one value for: %{name}', grouped: 'Grouped tag, group: %{name}' };
 
     expect(['Prio::High', 'Plugin: HRM', 'Bug', ':Foo', '$&::x'].map((text) => renderer().result({ text }).title))
-      .toEqual(['Prio::High\nScoped tag, only one value for: Prio', 'Plugin: HRM\nGrouped tag, group: Plugin', '', '',
-        '$&::x\nScoped tag, only one value for: $&']);
+      .toEqual([
+        'Prio::High\nScoped tag, only one value for: Prio',
+        'Plugin: HRM\nGrouped tag, group: Plugin',
+        '',
+        '',
+        '$&::x\nScoped tag, only one value for: $&',
+      ]);
   });
 
   it('show tags without colors as text, as before', () => {
