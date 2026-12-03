@@ -13,7 +13,7 @@ Redmine::Plugin.register :additional_tags do
   author_url 'https://alphanodes.com/'
   # same check as in additionals: registered before additionals (alphabetical
   # order), so additionals cannot be required here and its check comes too late
-  requires_redmine version_or_higher: '7.0.2'
+  requires_redmine version_or_higher: '7.0.4'
 
   settings default: loader.default_settings,
            partial: 'additional_tags/settings/settings'
