@@ -59,7 +59,7 @@ class AdditionalTagsController < ApplicationController
   end
 
   def context_menu
-    @tag = @tags.first if @tags.size == 1
+    @tag = @tags.first if @tags.length == 1
     @back = back_url
     render layout: false
   end

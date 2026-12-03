@@ -57,6 +57,22 @@ class AdditionalTagsControllerTest < AdditionalTags::ControllerTest
     assert_equal 'updated main', tag1.reload.name
   end
 
+  def test_context_menu_offers_edit_for_one_tag_and_merge_for_several
+    tags = AdditionalTag.where(name: %w[a1 a2]).order(:name).to_a
+    post :context_menu,
+         params: { ids: [tags.first.id] }
+
+    assert_response :success
+    assert_select 'a.icon-edit[href=?]', edit_additional_tag_path(tags.first)
+
+    post :context_menu,
+         params: { ids: tags.map(&:id) }
+
+    assert_response :success
+    assert_select 'a.icon-tags-merge'
+    assert_select 'a.icon-edit', 0
+  end
+
   def test_should_post_destroy
     tag1 = AdditionalTag.find_by name: 'a1'
     assert_difference 'AdditionalTag.count', -1 do
