@@ -20,6 +20,8 @@ class ContextMenusIssuesControllerTest < AdditionalTags::ControllerTest
 
         assert_equal modes, links, "ids #{ids}"
       end
+      # A folder with icon, followed by the arrow like the folders of core
+      assert_select 'li.folder > a.submenu.icon-tags + span.icon-only svg', 1
     end
   end
 end

@@ -1,6 +1,7 @@
 - if AdditionalTags.setting?(:active_issue_tags) && User.current.allowed_to?(:edit_issue_tags, @projects || @project)
   li.folder
     = link_to svg_icon_tag('tags', label: :field_tags), '#', class: 'submenu icon icon-tags'
+    span.icon-only = sprite_icon 'angle-right', rtl: true
     ul
       li
         = context_menu_link sprite_icon('add', l(:button_add)),
