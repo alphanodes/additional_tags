@@ -1,5 +1,10 @@
 # Changelog
 
+## 4.8.0
+
+- The issue list of the REST API contains the tags of every issue, as a single issue does
+- The REST API names the ids of the tags of an issue also when they were not added in alphabetical order
+
 ## 4.7.0
 
 - Requires Redmine 7.0.4 or higher

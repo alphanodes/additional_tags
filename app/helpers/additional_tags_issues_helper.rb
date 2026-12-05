@@ -1,30 +1,10 @@
 # frozen_string_literal: true
 
 module AdditionalTagsIssuesHelper
-  # Hacked render_api_custom_values to add plugin values to issue api
+  # Hacked render_api_custom_values to add the tags of the issue to the time entry api.
+  # Issues get their tags by ApiExtensions::AdditionalTagsIssue.
   def render_api_custom_values(custom_values, api)
     rc = super
-
-    if @issue.present? &&
-       (defined?(controller_name) && controller_name == 'issues' && action_name == 'show' || !defined?(controller_name)) &&
-       AdditionalTags.setting?(:active_issue_tags) && User.current.allowed_to?(:view_issue_tags, @project)
-
-      api.array :tags do
-        # support tags, which are not saved to database
-        if @issue.tag_list.present?
-          if @issue.tags.present? && @issue.tags.map(&:name) == @issue.tag_list
-            @issue.tags.each do |tag|
-              api.tag id: tag.id, name: tag.name
-            end
-          else
-            @issue.tag_list.each do |tag_name|
-              # there is no id for unsaved tags
-              api.tag name: tag_name
-            end
-          end
-        end
-      end
-    end
 
     if @time_entry.present? &&
        (defined?(controller_name) && controller_name == 'timelog' && action_name == 'show' || !defined?(controller_name)) &&

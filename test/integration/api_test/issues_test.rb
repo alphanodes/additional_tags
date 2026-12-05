@@ -17,6 +17,56 @@ module ApiTest
       end
     end
 
+    def test_get_issues_with_the_tags_of_every_issue
+      with_plugin_settings 'additional_tags', active_issue_tags: 1 do
+        json, xml = api_get_json_and_xml '/issues', params: { issue_id: '1,4,5', sort: 'id' }, headers: credentials('admin')
+
+        expected = [1, 4, 5].map { |id| Issue.find(id).tags.map(&:name).sort! }
+
+        assert_equal(expected, json['issues'].map { |issue| issue['tags'].pluck('name').sort! })
+        assert_equal(expected, xml.xpath('/issues/issue').map { |issue| issue.xpath('tags/tag/@name').map(&:text).sort! })
+      end
+    end
+
+    def test_get_issues_with_the_ids_of_tags_added_out_of_alphabetical_order
+      issue = issues :issues_002
+      %w[zebra apple].each do |name|
+        issue.reload.tag_list.add name
+        issue.save!
+      end
+
+      with_plugin_settings 'additional_tags', active_issue_tags: 1 do
+        get '/issues.json', params: { issue_id: issue.id }, headers: credentials('admin')
+      end
+
+      tags = response.parsed_body['issues'].first['tags']
+
+      assert_equal(issue.tags.map(&:id).sort!, tags.pluck('id').sort!)
+    end
+
+    def test_get_issues_with_tags_only_in_projects_with_the_permission
+      Role.find(2).remove_permission! :view_issue_tags
+
+      with_plugin_settings 'additional_tags', active_issue_tags: 1 do
+        get '/issues.json', params: { issue_id: '1,4', sort: 'id' }, headers: credentials('jsmith')
+      end
+
+      # Issue 4 is in project 2, where jsmith is developer (role 2)
+      assert_equal({ 1 => true, 4 => false }, response.parsed_body['issues'].to_h { |issue| [issue['id'], issue.key?('tags')] })
+    end
+
+    def test_get_issues_loads_the_tags_independent_of_the_number_of_issues
+      with_plugin_settings 'additional_tags', active_issue_tags: 1 do
+        # Tags of records linked to the issues are loaded by the plugins of these records
+        issue_tags = /taggable_type[`"]? = 'Issue'/
+        few = count_sql_queries(matching: issue_tags) { get '/issues.json?issue_id=1,3', headers: credentials('admin') }
+
+        assert_equal few, count_sql_queries(matching: issue_tags) {
+          get '/issues.json?issue_id=1,3,4,5,6,7,8', headers: credentials('admin')
+        }
+      end
+    end
+
     def test_get_issue_xml_with_tags
       with_plugin_settings 'additional_tags', active_issue_tags: 1 do
         get '/issues/1.xml', headers: credentials('jsmith')
