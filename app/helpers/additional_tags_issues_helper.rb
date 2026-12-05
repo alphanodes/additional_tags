@@ -1,24 +1,6 @@
 # frozen_string_literal: true
 
 module AdditionalTagsIssuesHelper
-  # Hacked render_api_custom_values to add the tags of the issue to the time entry api.
-  # Issues get their tags by ApiExtensions::AdditionalTagsIssue.
-  def render_api_custom_values(custom_values, api)
-    rc = super
-
-    if @time_entry.present? &&
-       (defined?(controller_name) && controller_name == 'timelog' && action_name == 'show' || !defined?(controller_name)) &&
-       AdditionalTags.setting?(:active_issue_tags) && User.current.allowed_to?(:view_issue_tags, @project)
-      api.array :issue_tags do
-        @time_entry.issue_tags.each do |tag|
-          api.tag id: tag.id, name: tag.name
-        end
-      end
-    end
-
-    rc
-  end
-
   def sidebar_tags
     # we do not want tags on issue import
     return if controller_name == 'imports'
