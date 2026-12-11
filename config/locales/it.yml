@@ -6,6 +6,7 @@ it:
   field_issue_tags: "Etichette delle segnalazioni"
   field_tag_list: "Etichette"
   field_tags: "Etichette"
+  field_wiki_tags: "Etichette wiki"
   label_active_issue_tags: "Attivare le etichette delle segnalazioni"
   label_active_wiki_tags: "Attivare le etichette wiki"
   label_add_tags: "Aggiungi etichette"
@@ -22,6 +23,7 @@ it:
   label_show_tags_after_queries: "Mostra le etichette dopo le query"
   label_show_with_count: "Mostra il numero sull'etichetta"
   label_tag_color_theme: "Tema colore %{value}"
+  label_tag_configuration: "Configurazione delle etichette"
   label_tags_color_theme: Colore
   label_tags_sidebar: "Visualizzare le etichette sulla barra laterale come"
   label_tags_sort_by: "Ordina le etichette per"

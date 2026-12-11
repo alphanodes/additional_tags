@@ -16,7 +16,7 @@
   - Display issue tags
 - Available role permissions wiki tags (section *Wiki*):
   - Add wiki tags
-- Managing tags centrally in the plugin settings (edit, delete, merge)
+- Managing tags centrally in Administration » Extended settings (edit, delete, merge)
 - Grouped tags:
   - Grouping of tags possible, when using a colon in tag (all tags with same base name get the same color). Typo example: ``Plugin:HRM``
 - Scoped tags (in other languages "exclusive tags"):
@@ -32,7 +32,7 @@
 
 ![screenshot](https://raw.githubusercontent.com/alphanodes/additional_tags/main/docs/images/tag-overview.png)
 
-The screenshot shows: regular tags, grouped tags and scoped tags. The colors are assigned randomly. But you can change the color by choosing a *Color theme* in the plugin settings.
+The screenshot shows: regular tags, grouped tags and scoped tags. The colors are assigned randomly. But you can change the color by choosing a *Color theme* in the tag configuration (Administration » Extended settings).
 
 ![screenshot](https://raw.githubusercontent.com/alphanodes/additional_tags/main/docs/images/additional-tags.gif)
 

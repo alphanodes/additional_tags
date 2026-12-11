@@ -6,6 +6,7 @@ de:
   field_issue_tags: "Ticket-TAGs"
   field_tag_list: TAGs
   field_tags: TAGs
+  field_wiki_tags: "Wiki-TAGs"
   label_active_issue_tags: "Ticket-TAGs aktivieren"
   label_active_wiki_tags: "Wiki-TAGs aktivieren"
   label_add_tags: TAGs hinzufügen
@@ -22,6 +23,7 @@ de:
   label_show_tags_after_queries: "Zeige TAGs nach Abfragen"
   label_show_with_count: Zeige Anzahl zu TAG
   label_tag_color_theme: Farbschema %{value}
+  label_tag_configuration: "TAG-Konfiguration"
   label_tags_color_theme: Farbe
   label_tags_sidebar: Zeige TAGs in der Sidebar
   label_tags_sort_by: Sortiere TAGs nach

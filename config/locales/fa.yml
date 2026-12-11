@@ -6,6 +6,7 @@ fa:
   field_issue_tags: "برچسب‌های مسئله"
   field_tag_list: "برچسب‌ها"
   field_tags: "برچسب‌ها"
+  field_wiki_tags: "برچسب‌های ویکی"
   label_active_issue_tags: "فعال‌سازی برچسب‌های مسئله"
   label_active_wiki_tags: "فعال‌سازی برچسب‌های ویکی"
   label_add_tags: "افزودن برچسب"
@@ -22,6 +23,7 @@ fa:
   label_show_tags_after_queries: "نمایش برچسب‌ها پس از جستارها"
   label_show_with_count: "نمایش تعداد روی برچسب"
   label_tag_color_theme: تم رنگی %{value}
+  label_tag_configuration: "پیکربندی برچسب‌ها"
   label_tags_color_theme: رنگ
   label_tags_sidebar: "نمایش برچسب‌ها در حاشیه به عنوان"
   label_tags_sort_by: "مرتب‌سازی برچسب‌ها بر اساس"

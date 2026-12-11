@@ -21,12 +21,8 @@ module AdditionalTags
     # Runs the block with plugin settings changed and restores them afterwards.
     # Not additionals' with_plugin_settings: that comes with GlobalTestHelper,
     # which makes Bullet raise on a whole rendered page.
-    def with_tags_settings(settings)
-      saved = Setting.plugin_additional_tags.dup
-      Setting.plugin_additional_tags = saved.merge settings
-      yield
-    ensure
-      Setting.plugin_additional_tags = saved
+    def with_tags_settings(settings, &)
+      AdditionalsSetting.with_values('additional_tags', settings, &)
     end
   end
 end

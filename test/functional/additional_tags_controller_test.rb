@@ -23,7 +23,7 @@ class AdditionalTagsControllerTest < AdditionalTags::ControllerTest
           params: { type: 'issue' }
 
       assert_response :redirect
-      assert_redirected_to plugin_settings_path(id: 'additional_tags', tab: 'manage_tags')
+      assert_redirected_to extended_setting_path('additional_tags', :manage_tags)
     end
   end
 
@@ -42,7 +42,7 @@ class AdditionalTagsControllerTest < AdditionalTags::ControllerTest
     put :update,
         params: { id: tag1.id, tag: { name: new_name } }
 
-    assert_redirected_to controller: 'settings', action: 'plugin', id: 'additional_tags', tab: 'manage_tags'
+    assert_redirected_to extended_setting_path('additional_tags', :manage_tags)
     tag1.reload
 
     assert_equal new_name, tag1.name
@@ -53,7 +53,7 @@ class AdditionalTagsControllerTest < AdditionalTags::ControllerTest
     put :update,
         params: { id: tag1.id, tag: { name: ' updated main ' } }
 
-    assert_redirected_to controller: 'settings', action: 'plugin', id: 'additional_tags', tab: 'manage_tags'
+    assert_redirected_to extended_setting_path('additional_tags', :manage_tags)
     assert_equal 'updated main', tag1.reload.name
   end
 
@@ -90,7 +90,7 @@ class AdditionalTagsControllerTest < AdditionalTags::ControllerTest
       post :merge,
            params: { ids: [tag1.id, tag2.id], tag: { name: 'a1' } }
 
-      assert_redirected_to controller: 'settings', action: 'plugin', id: 'additional_tags', tab: 'manage_tags'
+      assert_redirected_to extended_setting_path('additional_tags', :manage_tags)
     end
 
     assert_equal 0, Issue.tagged_with('b8').count

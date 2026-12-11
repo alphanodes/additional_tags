@@ -53,10 +53,8 @@ class AutoCompletesControllerTest < AdditionalTags::ControllerTest
   end
 
   def test_suggestion_order_default
-    with_settings plugin_additional_tags: Setting.available_settings['plugin_additional_tags']['default'] do
-      get :issue_tags,
-          params: { project_id: 'ecookbook' }
-    end
+    get :issue_tags,
+        params: { project_id: 'ecookbook' }
 
     assert_response :success
     tags = ActiveSupport::JSON.decode(response.body).pluck('id')

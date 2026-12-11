@@ -97,7 +97,7 @@ class AdditionalTagsController < ApplicationController
   end
 
   def set_tag_list_path
-    @tag_list_path = plugin_settings_path id: 'additional_tags', tab: 'manage_tags'
+    @tag_list_path = extended_setting_path 'additional_tags', :manage_tags
   end
 
   def bulk_find_tags

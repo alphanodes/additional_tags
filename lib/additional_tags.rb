@@ -37,6 +37,10 @@ module AdditionalTags
               'Please install additionals plugin (https://github.com/alphanodes/additionals)'
       end
 
+      # Here and not in the module body: additional_tags is registered before
+      # additionals, the check above names a missing additionals
+      extend Additionals::ExtendedSettings
+
       ActiveSupport.on_load(:active_record) { include AdditionalTags::Taggable }
 
       loader.incompatible? %w[redmine_tags

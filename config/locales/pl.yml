@@ -6,6 +6,7 @@ pl:
   field_issue_tags: "Etykiety zagadnień"
   field_tag_list: "Etykiety"
   field_tags: "Etykiety"
+  field_wiki_tags: "Etykiety wiki"
   label_active_issue_tags: "Aktywacja etykiet zagadnień"
   label_active_wiki_tags: "Aktywacja etykiet wiki"
   label_add_tags: "Dodaj etykiety"
@@ -22,6 +23,7 @@ pl:
   label_show_tags_after_queries: "Pokaż etykiety po kwerendach"
   label_show_with_count: "Wyświetlaj liczbę przy etykiecie"
   label_tag_color_theme: "Kolorowy motyw %{value}"
+  label_tag_configuration: "Konfiguracja etykiet"
   label_tags_color_theme: Kolor
   label_tags_sidebar: "Wyświetlaj etykiety na pasku bocznym jako"
   label_tags_sort_by: "Sortuj etykiety według"

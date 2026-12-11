@@ -2,7 +2,7 @@
 
 loader = RedminePluginKit::Loader.new plugin_id: 'additional_tags'
 # Blocks for the dashboards and fields for the API answers of additionals
-loader.extends %w[api_extensions dashboard_blocks]
+loader.extends %w[api_extensions dashboard_blocks settings_tiles]
 
 Redmine::Plugin.register :additional_tags do
   name 'Additional Tags'
@@ -15,9 +15,6 @@ Redmine::Plugin.register :additional_tags do
   # order), so additionals cannot be required here and its check comes too late
   requires_redmine version_or_higher: '7.0.4'
 
-  settings default: loader.default_settings,
-           partial: 'additional_tags/settings/settings'
-
   project_module :issue_tracking do
     permission :create_issue_tags, {}
     permission :edit_issue_tags, {}
@@ -27,14 +24,6 @@ Redmine::Plugin.register :additional_tags do
   project_module :wiki do
     permission :add_wiki_tags, wiki: %i[update_tags]
   end
-
-  menu :admin_menu,
-       :additional_tags,
-       { controller: 'settings', action: 'plugin', id: 'additional_tags' },
-       caption: :field_tags,
-       plugin: 'additionals',
-       html: { class: 'icon' },
-       icon: 'tags'
 end
 
 RedminePluginKit::Loader.persisting { loader.load_model_hooks! }
